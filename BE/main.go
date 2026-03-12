@@ -15,7 +15,12 @@ func init() {
 
 func main() {
 	r := gin.Default()
-
+	// Serve static files (UI)
+	r.Static("/static", "./static")
+ 
+	// Serve index.html at root "/"
+	r.StaticFile("/", "./static/index.html")
+ 
 	// Define your Gin routes here
 	r.GET("/kols", Controllers.GetKolsController)
 
